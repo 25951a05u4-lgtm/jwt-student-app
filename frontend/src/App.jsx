@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import axios from "axios";
 import Swal from "sweetalert2";
 import "./App.css";
+import myPhoto from "./assets/myphoto.jpg";
 
 const API = "https://jwt-student-app-1-ifxy.onrender.com";
 
@@ -245,6 +246,14 @@ function App() {
                 <div>
 
                     <h2>Student Dashboard</h2>
+                    
+                    <div className="profile">
+                        <img 
+                        src={myPhoto} 
+                        alt="My Profile" 
+                        />
+                        <h3>Welcome!</h3>
+                    </div>
 
                     <p>JWT Authentication Successful!</p>
 

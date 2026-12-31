@@ -11,7 +11,6 @@ function App() {
     const [password, setPassword] = useState("");
     const [search, setSearch] = useState("");
 
-
     const [token, setToken] = useState(
         localStorage.getItem("token") || ""
     );
@@ -21,14 +20,15 @@ function App() {
     const [course, setCourse] = useState("");
     const [message, setMessage] = useState("");
 
+    // Filter students by name or course
+    const filteredStudents = students.filter((student) =>
+        student.name.toLowerCase().includes(search.toLowerCase()) ||
+        student.course.toLowerCase().includes(search.toLowerCase())
+    );
+
     // Login
     const handleLogin = async (e) => {
         e.preventDefault();
-
-        const filteredStudents = students.filter((student) =>
-                             student.name.toLowerCase().includes(search.toLowerCase()) ||
-                             student.course.toLowerCase().includes(search.toLowerCase())
-);
 
         try {
             const response = await axios.post(
@@ -97,9 +97,9 @@ function App() {
         const duplicate = students.some(
             (student) =>
                 student.name.trim().toLowerCase() ===
-                    trimmedName.toLowerCase() &&
+                trimmedName.toLowerCase() &&
                 student.course.trim().toLowerCase() ===
-                    trimmedCourse.toLowerCase()
+                trimmedCourse.toLowerCase()
         );
 
         if (duplicate) {
@@ -195,6 +195,7 @@ function App() {
         setPassword("");
         setName("");
         setCourse("");
+        setSearch("");
         setMessage("Logged out successfully");
     };
 
@@ -303,13 +304,16 @@ function App() {
                     {/* Student list */}
                     <h3>Student List</h3>
 
-<input
-    type="text"
-    placeholder="Search by student name or course..."
-    value={search}
-    onChange={(e) => setSearch(e.target.value)}
-    className="search-input"
-/>
+                    {/* Search students */}
+                    <input
+                        type="text"
+                        placeholder="Search by student name or course..."
+                        value={search}
+                        onChange={(e) =>
+                            setSearch(e.target.value)
+                        }
+                        className="search-input"
+                    />
 
                     <table>
 
@@ -325,27 +329,38 @@ function App() {
                         <tbody>
 
                             {filteredStudents.length > 0 ? (
-    filteredStudents.map((student) => (
-        <tr key={student.id}>
-            <td>{student.id}</td>
-            <td>{student.name}</td>
-            <td>{student.course}</td>
-            <td>
-                <button
-                    onClick={() => deleteStudent(student.id)}
-                >
-                    Delete
-                </button>
-            </td>
-        </tr>
-    ))
-) : (
-    <tr>
-        <td colSpan="4">
-            No matching students found.
-        </td>
-    </tr>
-)}
+
+                                filteredStudents.map((student) => (
+
+                                    <tr key={student.id}>
+
+                                        <td>{student.id}</td>
+                                        <td>{student.name}</td>
+                                        <td>{student.course}</td>
+
+                                        <td>
+                                            <button
+                                                onClick={() =>
+                                                    deleteStudent(student.id)
+                                                }
+                                            >
+                                                Delete
+                                            </button>
+                                        </td>
+
+                                    </tr>
+
+                                ))
+
+                            ) : (
+
+                                <tr>
+                                    <td colSpan="4">
+                                        No matching students found.
+                                    </td>
+                                </tr>
+
+                            )}
 
                         </tbody>
 

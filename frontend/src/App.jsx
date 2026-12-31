@@ -22,7 +22,9 @@ function App() {
         try {
             const response = await axios.post(
                 `${API}/login`,
-                { username, password }
+                { username, 
+                  password 
+                }
             );
  
             const receivedToken = response.data.token;

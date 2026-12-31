@@ -208,9 +208,23 @@ if (duplicate) {
                         required
                     />
 
-                    <button type="submit">
-                        Login
-                    </button>
+                    <div className="form-buttons">
+
+    <button type="submit">
+        Add Student
+    </button>
+
+    <button
+        type="button"
+        onClick={() => {
+            setName("");
+            setCourse("");
+        }}
+    >
+        Clear
+    </button>
+
+</div>
 
                 </form>
 

@@ -1,6 +1,7 @@
 
 import React, { useState } from "react";
 import axios from "axios";
+import Swal from "sweetalert2";
 import "./App.css";
 
 const API = "https://jwt-student-app-1-ifxy.onrender.com";
@@ -8,6 +9,7 @@ const API = "https://jwt-student-app-1-ifxy.onrender.com";
 function App() {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
+    const [showDuplicatePopup, setShowDuplicatePopup] = useState(false);
 
     const [token, setToken] = useState(
         localStorage.getItem("token") || ""
@@ -74,38 +76,67 @@ function App() {
     };
 
     // Add student
-    const addStudent = async (e) => {
-        e.preventDefault();
+   
+// Add student with duplicate checking
+const addStudent = async (e) => {
+    e.preventDefault();
 
-        try {
-            await axios.post(
-                `${API}/api/students`,
-                {
-                    name,
-                    course
-                },
-                {
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    }
+    // Check for duplicate name and course
+   // Check duplicate student
+const duplicate = students.some(student =>
+    student.name.trim().toLowerCase() === name.trim().toLowerCase() &&
+    student.course.trim().toLowerCase() === course.trim().toLowerCase()
+);
+
+if (duplicate) {
+    Swal.fire({
+        icon: "warning",
+        title: "Duplicate Student!",
+        text: "A student with this name and course already exists.",
+        confirmButtonText: "OK",
+        confirmButtonColor: "#e65c00",
+        background: "#ffffff",
+        color: "#333333"
+    });
+
+    return;
+}
+
+    try {
+        await axios.post(
+            `${API}/api/students`,
+            {
+                name: name.trim(),
+                course: course.trim()
+            },
+            {
+                headers: {
+                    Authorization: `Bearer ${token}`
                 }
-            );
+            }
+        );
 
-            setName("");
-            setCourse("");
-            setMessage("Student added successfully!");
+        setName("");
+        setCourse("");
+        Swal.fire({
+    icon: "success",
+    title: "Student Added!",
+    text: "Student details saved successfully.",
+    confirmButtonColor: "#198754"
+});
 
-            await fetchStudents();
+        await fetchStudents();
 
-        } catch (error) {
-            console.error("Add student error:", error);
+    } catch (error) {
+        console.error("Add student error:", error);
 
-            setMessage(
-                error.response?.data?.message ||
-                "Unable to add student"
-            );
-        }
-    };
+        setMessage(
+            error.response?.data?.message ||
+            "Unable to add student"
+        );
+    }
+};
+
 
     // Delete student
     const deleteStudent = async (id) => {

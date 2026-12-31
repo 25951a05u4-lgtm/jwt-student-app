@@ -1,3 +1,4 @@
+/* Add Student and Clear buttons */
 .form-buttons {
     display: flex;
     gap: 10px;
@@ -9,24 +10,44 @@
     border: none;
     border-radius: 6px;
     cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s ease;
 }
 
 .form-buttons button:first-child {
-    background: #2563eb;
-    color: white;
+    background-color: #2563eb;
+    color: #ffffff;
+}
+
+.form-buttons button:first-child:hover {
+    background-color: #1d4ed8;
 }
 
 .form-buttons button:last-child {
-    background: #6b7280;
-    color: white;
+    background-color: #6b7280;
+    color: #ffffff;
 }
 
+.form-buttons button:last-child:hover {
+    background-color: #4b5563;
+}
+
+/* Student search input */
 .search-input {
     width: 100%;
     max-width: 400px;
-    padding: 10px;
+    box-sizing: border-box;
+    padding: 10px 12px;
     margin: 10px 0 20px;
     border: 1px solid #ccc;
     border-radius: 6px;
     font-size: 15px;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+.search-input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 5px rgba(37, 99, 235, 0.25);
 }

@@ -249,7 +249,7 @@ function App() {
                     
                     <div className="profile">
                         <img 
-                        src={myPhoto} 
+                        src={myphoto} 
                         alt="My Profile" 
                         />
                         <h3>Welcome!</h3>

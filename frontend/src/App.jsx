@@ -243,7 +243,7 @@ function App() {
             ) : (
 
                 // Student dashboard
-                <div>
+                <div style = {{position: 'relative', width: '100%',height: '400px'}}>
 
                     <h2>Student Dashboard</h2>
                     
@@ -251,6 +251,13 @@ function App() {
                         <img 
                         src={myphoto} 
                         alt="My Profile" 
+                        style={{
+                            position: 'absolute',
+                            top: 0,
+                            left: 0,
+                            width: 80,
+                            height: 80,
+                        }}
                         />
                         <h3>Welcome!</h3>
                     </div>

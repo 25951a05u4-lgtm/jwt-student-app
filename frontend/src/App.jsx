@@ -256,7 +256,7 @@ function App() {
                             top: 0,
                             left: 0,
                             width: 80,
-                            height: 80,
+                            height: 80
                         }}
                         />
                         <h3>Welcome!</h3>

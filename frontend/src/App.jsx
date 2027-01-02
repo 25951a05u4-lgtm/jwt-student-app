@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import axios from "axios";
 import Swal from "sweetalert2";
 import "./App.css";
-import myPhoto from "./assets/myphoto.jpg";
+import myphoto from "./assets/myphoto.jpg";
 
 const API = "https://jwt-student-app-1-ifxy.onrender.com";
 
